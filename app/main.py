@@ -39,7 +39,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Resonance Sound Studio - Music Library Manager", lifespan=lifespan)
+app = FastAPI(title="MusicTagger", lifespan=lifespan)
 
 # Mount static directory
 STATIC_DIR = Path(__file__).parent / "static"

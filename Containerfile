@@ -1,3 +1,11 @@
+FROM docker.io/library/node:22-alpine AS frontend-builder
+
+WORKDIR /build
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
 FROM docker.io/library/python:3.12-slim
 
 # Install flac and lame for lossless and mp3 processing & demo generation
@@ -11,8 +19,9 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy source code
+# Copy source code and built static frontend
 COPY app/ ./app
+COPY --from=frontend-builder /app/static ./app/static
 
 # Create default directories for volume mounts
 RUN mkdir -p /music /auth
